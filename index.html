@@ -16,7 +16,16 @@
         <a class="nav-link active" href="#todo-app">Tasks</a>
         <a class="nav-link" href="#filters">Filters</a>
       </div>
-      <time id="today" class="nav-date"></time>
+      <div class="nav-actions">
+        <button id="clear-completed" class="nav-button" type="button" title="Clear completed tasks">
+          <span aria-hidden="true">✓</span>
+          <span class="nav-button-label">Clear</span>
+        </button>
+        <button id="theme-toggle" class="nav-button icon-button" type="button" title="Toggle theme" aria-label="Toggle dark theme">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+        </button>
+        <span id="nav-progress" class="nav-progress" aria-label="Task progress">0</span>
+      </div>
     </nav>
 
     <main id="todo-app" class="todo-app">

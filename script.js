@@ -7,7 +7,10 @@ const template = document.querySelector("#todo-template");
 const count = document.querySelector("#task-count");
 const emptyState = document.querySelector("#empty-state");
 const filters = document.querySelectorAll(".filter");
-const today = document.querySelector("#today");
+const themeToggle = document.querySelector("#theme-toggle");
+const themeIcon = document.querySelector("#theme-icon");
+const clearCompleted = document.querySelector("#clear-completed");
+const navProgress = document.querySelector("#nav-progress");
 
 let tasks = loadTasks();
 let activeFilter = "all";
@@ -53,6 +56,10 @@ function render() {
 
   const remaining = tasks.filter((task) => !task.completed).length;
   count.textContent = `${remaining} ${remaining === 1 ? "task" : "tasks"} left`;
+  const completed = tasks.length - remaining;
+  navProgress.textContent = tasks.length ? `${completed}/${tasks.length}` : "0";
+  navProgress.title = `${completed} of ${tasks.length} tasks completed`;
+  clearCompleted.disabled = completed === 0;
   emptyState.hidden = visibleTasks().length > 0;
 
   if (visibleTasks().length === 0) {
@@ -147,9 +154,29 @@ for (const filter of filters) {
   });
 }
 
-today.textContent = new Intl.DateTimeFormat(undefined, {
-  month: "short",
-  day: "numeric",
-}).format(new Date());
+clearCompleted.addEventListener("click", () => {
+  tasks = tasks.filter((task) => !task.completed);
+  saveTasks();
+  render();
+});
+
+function applyTheme(theme) {
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  themeIcon.textContent = theme === "dark" ? "☀" : "☾";
+  themeToggle.setAttribute(
+    "aria-label",
+    theme === "dark" ? "Switch to light theme" : "Switch to dark theme",
+  );
+}
+
+const savedTheme = localStorage.getItem("todo-list.theme");
+const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+applyTheme(savedTheme || preferredTheme);
+
+themeToggle.addEventListener("click", () => {
+  const theme = document.documentElement.classList.contains("dark") ? "light" : "dark";
+  localStorage.setItem("todo-list.theme", theme);
+  applyTheme(theme);
+});
 
 render();
