@@ -145,6 +145,30 @@ h1 {
   gap: 12px;
   min-height: 62px;
   border-bottom: 1px solid var(--line);
+  animation: task-enter 220ms ease-out;
+}
+
+@keyframes task-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.todo-item.removing {
+  animation: task-remove 180ms ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes task-remove {
+  to {
+    opacity: 0;
+    transform: translateX(16px);
+  }
 }
 
 .todo-check {
@@ -157,11 +181,22 @@ h1 {
 .todo-text {
   overflow-wrap: anywhere;
   line-height: 1.45;
+  transition: color 180ms ease, opacity 180ms ease;
 }
 
 .todo-item.completed .todo-text {
   color: var(--muted);
   text-decoration: line-through;
+}
+
+.todo-item.completed .todo-check {
+  animation: check-pop 180ms ease-out;
+}
+
+@keyframes check-pop {
+  50% {
+    transform: scale(1.18);
+  }
 }
 
 .edit-button,
@@ -208,6 +243,7 @@ h1 {
   padding: 0 10px;
   font: inherit;
   outline: none;
+  animation: task-enter 180ms ease-out;
 }
 
 .empty-state {
@@ -246,5 +282,16 @@ h1 {
 
   .edit-button {
     opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -83,9 +83,19 @@ function toggleTask(id) {
 }
 
 function deleteTask(id) {
-  tasks = tasks.filter((task) => task.id !== id);
-  saveTasks();
-  render();
+  const item = list.querySelector(`[data-id="${CSS.escape(id)}"]`);
+  if (item) {
+    item.classList.add("removing");
+    item.addEventListener("animationend", () => {
+      tasks = tasks.filter((task) => task.id !== id);
+      saveTasks();
+      render();
+    }, { once: true });
+  } else {
+    tasks = tasks.filter((task) => task.id !== id);
+    saveTasks();
+    render();
+  }
 }
 
 function editTask(item, task) {
