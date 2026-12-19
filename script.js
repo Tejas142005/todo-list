@@ -7,6 +7,7 @@ const template = document.querySelector("#todo-template");
 const count = document.querySelector("#task-count");
 const emptyState = document.querySelector("#empty-state");
 const filters = document.querySelectorAll(".filter");
+const today = document.querySelector("#today");
 
 let tasks = loadTasks();
 let activeFilter = "all";
@@ -145,5 +146,10 @@ for (const filter of filters) {
     render();
   });
 }
+
+today.textContent = new Intl.DateTimeFormat(undefined, {
+  month: "short",
+  day: "numeric",
+}).format(new Date());
 
 render();

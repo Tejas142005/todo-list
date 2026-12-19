@@ -7,7 +7,19 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main class="todo-app">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="To-do list home">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>Taskly</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link active" href="#todo-app">Tasks</a>
+        <a class="nav-link" href="#filters">Filters</a>
+      </div>
+      <time id="today" class="nav-date"></time>
+    </nav>
+
+    <main id="todo-app" class="todo-app">
       <header class="app-header">
         <div>
           <p class="eyebrow">Today</p>
@@ -29,7 +41,7 @@
         <button type="submit" aria-label="Add task">Add</button>
       </form>
 
-      <div class="filters" role="group" aria-label="Filter tasks">
+      <div id="filters" class="filters" role="group" aria-label="Filter tasks">
         <button class="filter active" type="button" data-filter="all">All</button>
         <button class="filter" type="button" data-filter="active">Active</button>
         <button class="filter" type="button" data-filter="completed">Completed</button>
