@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="todo-app">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Today</p>
+          <h1>My Tasks</h1>
+        </div>
+        <span id="task-count" class="task-count" aria-live="polite"></span>
+      </header>
+
+      <form id="todo-form" class="todo-form" autocomplete="off">
+        <label class="sr-only" for="todo-input">Add a task</label>
+        <input
+          id="todo-input"
+          name="todo"
+          type="text"
+          placeholder="What needs to be done?"
+          maxlength="200"
+          required
+        />
+        <button type="submit" aria-label="Add task">Add</button>
+      </form>
+
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="filter active" type="button" data-filter="all">All</button>
+        <button class="filter" type="button" data-filter="active">Active</button>
+        <button class="filter" type="button" data-filter="completed">Completed</button>
+      </div>
+
+      <ul id="todo-list" class="todo-list" aria-label="Tasks"></ul>
+      <p id="empty-state" class="empty-state">No tasks yet. Add one above.</p>
+    </main>
+
+    <template id="todo-template">
+      <li class="todo-item">
+        <input class="todo-check" type="checkbox" aria-label="Mark task complete" />
+        <span class="todo-text"></span>
+        <button class="edit-button" type="button" aria-label="Edit task">Edit</button>
+        <button class="delete-button" type="button" aria-label="Delete task">&times;</button>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
